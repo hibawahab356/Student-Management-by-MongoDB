@@ -1,30 +1,23 @@
-import express from 'express'
-import dotenv from 'dotenv'
-import connectDB from './config/db.js'
+import express from "express"
+import connectDB from "./config/db.js"
+import studentRouter from './routes/studentRoutes.js'
 
-import studentRoutes from './routes/studentRoutes.js'
+import dns from 'node:dns';
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
-
-
-connectDB()
 const app = express()
 
+connectDB()
+const PORT = 5000
 
-const port = 5000
 
 app.use(express.json())
 
 
-
-app.use('/students', studentRoutes)
-
+app.use("/users",studentRouter)
 
 
 
-
-
-
-
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+app.listen(PORT, () => {
+    console.log(`Example server is running at ${PORT}`)
 })

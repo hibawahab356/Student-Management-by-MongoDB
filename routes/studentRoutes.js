@@ -1,40 +1,15 @@
+import { Router } from "express";
 
-const names = ["A","B","C"]
+import { dosraBanda, hmaraBanda } from "../middlewares/studentMiddlewares.js"
 
+import {addStudents,getStudents,updateStudents,deleteStudents} from '../controllers/studentController.js'
 
-app.get('/', middleMan,(req, res) => {
- res.status(200).json({
-    success:true,
-    message:"ok",
-    names
- })
-})
+const router = Router()
 
-
-app.post('/users',middleMan, (req, res) => {
-  names.push(req.body.name)
- res.status(201).json({
-    success:true,
-    message:"name added successfully",
-names:names
- })
-})
+router.get("/", dosraBanda,hmaraBanda,getStudents)
+router.post("/", dosraBanda,hmaraBanda,addStudents)
+router.put("/", dosraBanda,hmaraBanda,updateStudents)
+router.delete("/", dosraBanda,hmaraBanda,deleteStudents)
 
 
-app.put('/users/:indexNo', (req, res) => {
-  names[req.params.indexNo]=req.body.name
- res.status(200).json({
-    success:true,
-    message:"name updated successfully",
-     names:names
- })
-})
-
-app.delete('/users/:indexNo', (req, res) => {
-  names.splice(req.params.indexNo,1)
- res.status(200).json({
-    success:true,
-    message:"name deleted successfully",
-     names:names
- })
-})
+export default router
